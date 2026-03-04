@@ -1,13 +1,91 @@
 {% extends 'base.html' %}
-{% block title %}Home{% endblock %}
+{% block title %}Home - Notes App{% endblock %}
 {% block content %}
-<div class="text-center mt-5">
-  <h1>Welcome to NotesApp</h1>
-  <p class="text-muted">Save, edit, and manage your personal notes easily.</p>
-  {% if 'user_id' not in session %}
-  <a href="/register" class="btn btn-primary">Get Started</a>
-  {% else %}
-  <a href="/viewnotes" class="btn btn-success">Go to My Notes</a>
-  {% endif %}
+
+<!-- Hero Section -->
+<div class="hero">
+  <div class="container">
+    <h1><i class="fas fa-lightbulb"></i> Smart Note Taking</h1>
+    <p>Organize your thoughts, capture ideas, and manage your life with ease</p>
+    {% if 'user_id' not in session %}
+      <a href="/register" class="btn btn-primary btn-lg me-2">
+        <i class="fas fa-user-plus"></i> Get Started Free
+      </a>
+      <a href="/login" class="btn btn-outline-primary btn-lg">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    {% else %}
+      <a href="/viewnotes" class="btn btn-primary btn-lg">
+        <i class="fas fa-home"></i> Go to Dashboard
+      </a>
+    {% endif %}
+  </div>
 </div>
+
+<!-- Features Section -->
+<section style="padding: 4rem 0;">
+  <div class="container">
+    <h2 class="section-heading">Why Choose NotesApp?</h2>
+    <p class="section-subheading">A seamless experience for managing your notes</p>
+
+    <div class="row g-4">
+      <!-- Feature 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h5 class="card-title">Secure & Private</h5>
+            <p class="card-text">Your notes are encrypted and secure. Only you can access your personal notes with complete privacy.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <div style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;">
+              <i class="fas fa-search"></i>
+            </div>
+            <h5 class="card-title">Easy Search</h5>
+            <p class="card-text">Find notes quickly with our powerful and intuitive search functionality across all your notes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <div style="font-size: 3rem; color: #10b981; margin-bottom: 1rem;">
+              <i class="fas fa-folder-open"></i>
+            </div>
+            <h5 class="card-title">Smart Organization</h5>
+            <p class="card-text">Organize your notes with categories and tags. Keep everything structured and easy to manage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 4rem 0; margin: 3rem 0;">
+  <div class="container text-center">
+    <h3 style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 700;">Ready to Get Started?</h3>
+    <p style="margin-bottom: 2.5rem; font-size: 1.15rem; opacity: 0.95;">Join thousands of users managing their notes with NotesApp</p>
+    {% if 'user_id' not in session %}
+      <a href="/register" class="btn btn-light btn-lg">
+        <i class="fas fa-arrow-right"></i> Create Your Account Now
+      </a>
+    {% else %}
+      <a href="/addnote" class="btn btn-light btn-lg">
+        <i class="fas fa-plus"></i> Create Your First Note
+      </a>
+    {% endif %}
+  </div>
+</section>
+
 {% endblock %}

@@ -6,6 +6,9 @@ from email.mime.text import MIMEText
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 from datetime import timedelta
 
+# pip install flask mysql-connector-python werkzeug itsdangerous
+
+
 # Flask App Initialization
 app = Flask(__name__)
 app.secret_key = "myverysecretkey"
@@ -280,6 +283,11 @@ def deletenote(id):
 if __name__ == '__main__':
     app.run(debug=True)
 
+
+
+#for vertual environment:
+# python -m venv venv
+# venv\Scripts\activate
 
 # CREATE TABLE students (id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(100) NOT NULL,email VARCHAR(100) NOT NULL UNIQUE,password VARCHAR(255) NOT NULL);
 

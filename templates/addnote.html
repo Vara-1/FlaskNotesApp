@@ -1,16 +1,46 @@
 {% extends 'base.html' %}
-{% block title %}Add Note{% endblock %}
+{% block title %}Create New Note - Notes App{% endblock %}
 {% block content %}
-<h3 class="text-center mb-3">Add a New Note</h3>
-<form method="POST">
-  <div class="mb-3">
-    <label>Title</label>
-    <input type="text" name="title" class="form-control" required>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div style="margin: 2rem 0;">
+        <h1 class="section-heading">Create New Note</h1>
+        <p class="section-subheading">Capture your thoughts and ideas</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="fas fa-pen"></i> Note Details</h5>
+        </div>
+        <div class="card-body">
+          <form method="POST">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-heading"></i> Note Title</label>
+              <input type="text" name="title" class="form-control" placeholder="Give your note a title..." required>
+              <small class="text-muted">Make it descriptive and memorable</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-align-left"></i> Note Content</label>
+              <textarea name="content" class="form-control" placeholder="Write your note content here..." rows="8" required></textarea>
+              <small class="text-muted">You can edit this anytime</small>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-save"></i> Save Note
+              </button>
+              <a href="/viewnotes" class="btn btn-outline-primary w-100">
+                <i class="fas fa-times"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="mb-3">
-    <label>Content</label>
-    <textarea name="content" class="form-control" rows="5" required></textarea>
-  </div>
-  <button class="btn btn-primary">Add Note</button>
-</form>
+</div>
+
 {% endblock %}
